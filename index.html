@@ -1,0 +1,697 @@
+Aqui está o código HTML/CSS melhorado, com um design mais profissional, moderno e rico em detalhes.
+
+```html
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Oásis Jardinagem | Profissionais da Jardinagem</title>
+
+<!-- Google Fonts para tipografia moderna e elegante -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<!-- Font Awesome 6 (ícones profissionais) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #fefcf5;
+    color: #1e2a1f;
+    scroll-behavior: smooth;
+    line-height: 1.5;
+  }
+
+  /* Variáveis para consistência */
+  :root {
+    --primary: #2b5e2f;
+    --primary-dark: #1e3f21;
+    --primary-light: #4c8a4f;
+    --accent: #c2a25b;
+    --accent-dark: #a07f45;
+    --gray-bg: #f9f7f2;
+    --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+    --transition: all 0.25s ease;
+  }
+
+  /* Header/Hero melhorado com gradiente suave e overlay refinado */
+  header {
+    height: 100vh;
+    min-height: 650px;
+    background: linear-gradient(105deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 30, 0, 0.45) 100%), 
+                url("https://images.unsplash.com/photo-1598902108854-10e335adac99?q=80&w=1200&auto=format&fit=crop");
+    background-size: cover;
+    background-position: center 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    isolation: isolate;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(60, 100, 40, 0.15), transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .hero {
+    max-width: 850px;
+    color: white;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  }
+
+  @keyframes fadeUp {
+    0% {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    margin-bottom: 32px;
+    font-weight: 400;
+    opacity: 0.95;
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 32px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+  }
+
+  .btn i {
+    font-size: 1.1rem;
+  }
+
+  .btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px -8px rgba(0,0,0,0.25);
+    border-color: rgba(255,255,255,0.4);
+  }
+
+  /* Seções */
+  section {
+    padding: 80px 8%;
+  }
+
+  .titulo {
+    text-align: center;
+    margin-bottom: 55px;
+  }
+
+  .titulo h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+
+  .titulo p {
+    font-size: 1.15rem;
+    color: #4b5e4a;
+    max-width: 600px;
+    margin: 0 auto;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+    padding-bottom: 8px;
+  }
+
+  /* Serviços / Cards mais elegantes */
+  .servicos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+  }
+
+  .card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 28px;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    text-align: center;
+    border: 1px solid rgba(194, 162, 91, 0.12);
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 40px -18px rgba(0, 0, 0, 0.15);
+    border-color: rgba(194, 162, 91, 0.3);
+  }
+
+  .card i {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    background: #eef4ea;
+    padding: 15px;
+    border-radius: 60px;
+    transition: 0.2s;
+  }
+
+  .card h3 {
+    font-size: 1.7rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #1f2f1e;
+  }
+
+  .card p {
+    color: #4b5a48;
+    line-height: 1.5;
+  }
+
+  /* Galeria moderna com efeito hover */
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .galeria-item {
+    overflow: hidden;
+    border-radius: 32px;
+    box-shadow: 0 15px 25px -12px rgba(0,0,0,0.15);
+    transition: 0.25s ease;
+    background: #fefefe;
+  }
+
+  .galeria-item:hover {
+    transform: scale(1.01);
+    box-shadow: 0 20px 30px -12px rgba(0,0,0,0.2);
+  }
+
+  .galeria img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    display: block;
+  }
+
+  .galeria-item:hover img {
+    transform: scale(1.03);
+  }
+
+  .legenda-img {
+    padding: 15px 0 10px;
+    text-align: center;
+    font-weight: 500;
+    color: #3c543a;
+    background: white;
+    font-size: 0.9rem;
+    letter-spacing: 0.2px;
+  }
+
+  /* Formulário elegantemente melhorado */
+  .agendamento {
+    background: white;
+    padding: 48px;
+    border-radius: 40px;
+    box-shadow: 0 25px 40px -18px rgba(0, 0, 0, 0.12);
+    max-width: 750px;
+    margin: auto;
+    border: 1px solid rgba(0,0,0,0.03);
+  }
+
+  .agendamento form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .input-group i {
+    position: absolute;
+    left: 18px;
+    color: var(--primary-light);
+    font-size: 1.1rem;
+  }
+
+  .agendamento input,
+  .agendamento textarea,
+  .agendamento select {
+    width: 100%;
+    padding: 15px 18px 15px 48px;
+    border: 1.5px solid #e2e6df;
+    border-radius: 28px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: 0.2s;
+    background: #fefefe;
+    outline: none;
+  }
+
+  .agendamento textarea {
+    padding: 15px 20px;
+    resize: vertical;
+  }
+
+  .agendamento input:focus,
+  .agendamento textarea:focus,
+  .agendamento select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(194, 162, 91, 0.2);
+  }
+
+  .agendamento button {
+    background: var(--primary);
+    border: none;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 44px;
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .agendamento button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+  }
+
+  /* secção contacto mais rica */
+  .contacto {
+    background: linear-gradient(110deg, #1b4220 0%, #0e3513 100%);
+    color: white;
+    padding: 70px 20px;
+    text-align: center;
+    border-radius: 48px 48px 0 0;
+    margin-top: 30px;
+  }
+
+  .contacto h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+
+  .contacto-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin: 30px 0 20px;
+  }
+
+  .contacto-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(4px);
+    padding: 18px 28px;
+    border-radius: 60px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    transition: 0.2s;
+  }
+
+  .contacto-card i {
+    font-size: 1.6rem;
+  }
+
+  .contacto-card:hover {
+    background: rgba(255,255,255,0.18);
+    transform: scale(1.02);
+  }
+
+  .wa-btn {
+    background: #25D366;
+    margin-top: 20px;
+    border: none;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+  }
+
+  .wa-btn:hover {
+    background: #20b859;
+    transform: translateY(-2px);
+  }
+
+  footer {
+    background: #0a2a0d;
+    color: #cddec9;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.9rem;
+    letter-spacing: 0.4px;
+  }
+
+  /* toasts estilo profissional */
+  .toast-notify {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e3f21e6;
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 60px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+
+  /* responsividade */
+  @media (max-width: 780px) {
+    .hero h1 {
+      font-size: 44px;
+    }
+    .hero p {
+      font-size: 1rem;
+    }
+    section {
+      padding: 55px 5%;
+    }
+    .titulo h2 {
+      font-size: 2rem;
+    }
+    .agendamento {
+      padding: 30px 20px;
+    }
+    .contacto-info {
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .card {
+      padding: 25px 18px;
+    }
+    .card h3 {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 {
+      font-size: 36px;
+    }
+    .btn {
+      padding: 12px 24px;
+    }
+    .contacto h2 {
+      font-size: 2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hero">
+    <h1>Oásis Jardinagem</h1>
+    <p>Soluções verdes que transformam espaços. Profissionalismo, tecnologia e natureza em harmonia. Agende serviços de jardinagem premium e digitalize seu negócio.</p>
+    <a href="#agendar" class="btn"><i class="fas fa-calendar-check"></i> Agendar Serviço</a>
+  </div>
+</header>
+
+<section>
+  <div class="titulo">
+    <h2>Funcionalidades essenciais</h2>
+    <p>Tudo para o jardineiro moderno</p>
+  </div>
+  <div class="servicos">
+    <div class="card">
+      <i class="fas fa-cut"></i>
+      <h3>Corte de Relva</h3>
+      <p>Corte técnico, periódico ou esporádico, garantindo tapetes verdes uniformes e saudáveis para condomínios e residências.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-tree"></i>
+      <h3>Poda de Árvores</h3>
+      <p>Poda técnica com segurança, estimulando o crescimento e respeitando o ecossistema local. Arborização responsável.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-calendar-alt"></i>
+      <h3>Agenda Inteligente</h3>
+      <p>Organize rotas, clientes e lembretes. Sistema digital para otimizar seu tempo e nunca perder um compromisso.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-mobile-alt"></i>
+      <h3>Pedidos Online</h3>
+      <p>Receba orçamentos e solicitações diretamente pelo site e WhatsApp. Expanda sua carteira de clientes.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="titulo">
+    <h2>Galeria de Trabalhos</h2>
+    <p>Beleza e técnica em cada detalhe</p>
+  </div>
+  <div class="galeria">
+    <div class="galeria-item">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop" alt="Jardim bem cuidado">
+      <div class="legenda-img">🌿 Jardim residencial revitalizado</div>
+    </div>
+    <div class="galeria-item">
+      <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1200&auto=format&fit=crop" alt="Canteiros coloridos">
+      <div class="legenda-img">🌸 Paisagismo floral premium</div>
+    </div>
+    <div class="galeria-item">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1200&auto=format&fit=crop" alt="Bosque e poda">
+      <div class="legenda-img">🍃 Poda de copa e manutenção ecológica</div>
+    </div>
+  </div>
+</section>
+
+<section id="agendar">
+  <div class="titulo">
+    <h2>Agendar Serviço</h2>
+    <p>Solicite um orçamento sem compromisso</p>
+  </div>
+  <div class="agendamento">
+    <form id="pedidoForm">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="nome" placeholder="Seu nome completo" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-phone-alt"></i>
+        <input type="tel" id="telefone" placeholder="Seu telefone / WhatsApp" required>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-leaf"></i>
+        <select id="servico" required>
+          <option value="" disabled selected>Escolha um serviço</option>
+          <option>Corte de Relva</option>
+          <option>Poda de Árvores</option>
+          <option>Limpeza de Jardim</option>
+          <option>Paisagismo completo</option>
+          <option>Irrigação e Sistemas verdes</option>
+        </select>
+      </div>
+      <div class="input-group" style="align-items: flex-start;">
+        <i class="fas fa-pen" style="top: 20px;"></i>
+        <textarea id="descricao" rows="4" placeholder="Descreva o local, dimensões ou detalhes relevantes..."></textarea>
+      </div>
+      <button type="submit" id="submitBtn"><i class="fas fa-paper-plane"></i> Enviar Pedido</button>
+    </form>
+  </div>
+</section>
+
+<section class="contacto">
+  <h2>📞 Entre em contacto</h2>
+  <div class="contacto-info">
+    <div class="contacto-card"><i class="fas fa-phone-alt"></i> 84 725 9950</div>
+    <div class="contacto-card"><i class="fab fa-whatsapp"></i> 83 448 2033</div>
+    <div class="contacto-card"><i class="fas fa-map-marker-alt"></i> Maputo - Moçambique</div>
+  </div>
+  <a href="https://wa.me/258847259950" class="btn wa-btn" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Atendimento via WhatsApp</a>
+</section>
+
+<footer>
+  © 2026 Oásis Jardinagem – Excelência em soluções verdes | Profissionais certificados
+</footer>
+
+<div id="toastMsg" class="toast-notify">✅ Pedido enviado com sucesso!</div>
+
+<script>
+  (function() {
+    const form = document.getElementById('pedidoForm');
+    const toast = document.getElementById('toastMsg');
+    let toastTimeout = null;
+
+    function showToast(message, isError = false) {
+      toast.textContent = isError ? '⚠️ ' + message : '✅ ' + message;
+      toast.style.backgroundColor = isError ? '#b13e3ee6' : '#1e3f21e6';
+      toast.style.opacity = '1';
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 3800);
+    }
+
+    // Simula envio profissional com validação e armazenamento local 
+    // (experiência completa do usuário e feedback claro)
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      const servico = document.getElementById('servico').value;
+      const descricao = document.getElementById('descricao').value.trim();
+
+      if (!nome) {
+        showToast('Por favor, insira o seu nome.', true);
+        return;
+      }
+      if (!telefone) {
+        showToast('Informe o telefone para contato.', true);
+        return;
+      }
+      // validação simples de telefone (aceita números, +, espaços)
+      const phoneRegex = /^[\+\s\d]{8,18}$/;
+      if (!phoneRegex.test(telefone.replace(/[()\-]/g, ''))) {
+        showToast('Número de telefone inválido (use 8 a 15 dígitos).', true);
+        return;
+      }
+      if (!servico || servico === "" || servico === "Escolha um serviço") {
+        showToast('Selecione um tipo de serviço.', true);
+        return;
+      }
+
+      // Montar objeto da solicitação
+      const pedido = {
+        id: Date.now(),
+        nome: nome,
+        telefone: telefone,
+        servico: servico,
+        descricao: descricao || "Nenhuma observação adicional",
+        dataHora: new Date().toLocaleString('pt-PT')
+      };
+
+      // Armazenar no localStorage para "histórico de pedidos" (simula backoffice)
+      let pedidosSalvos = [];
+      const existente = localStorage.getItem('oasis_pedidos');
+      if (existente) {
+        try {
+          pedidosSalvos = JSON.parse(existente);
+        } catch(e) { pedidosSalvos = []; }
+      }
+      pedidosSalvos.unshift(pedido); // mais recente primeiro
+      // manter últimos 20 para demo não crescer infinito
+      if (pedidosSalvos.length > 30) pedidosSalvos.pop();
+      localStorage.setItem('oasis_pedidos', JSON.stringify(pedidosSalvos));
+
+      // Log para console (simula notificação para o gestor)
+      console.log('📩 Novo pedido recebido:', pedido);
+
+      // Limpar formulário ou não? melhor manter dados para contato rápido, mas vamos resetar só os opcionais
+      document.getElementById('descricao').value = '';
+      document.getElementById('servico').selectedIndex = 0;
+      // poderia limpar nome e telefone? vamos manter como cortesia, mas opcional.
+      // deixar mensagem de sucesso clara.
+      showToast('Pedido enviado! Entraremos em contacto em breve.');
+
+      // Scroll suave até o topo da secção de contacto? Não forçado.
+      // destaque visual melhor: option
+    }
+
+    form.addEventListener('submit', handleFormSubmit);
+
+    // Botão de WhatsApp dinâmico aprimorado para pré preencher? opcional mas elegante
+    // Adiciona um pequeno detalhe: Ação personalizada para o link já está boa.
+    // garantir que links externos não quebrem
+    const waLink = document.querySelector('.wa-btn');
+    if (waLink) {
+      waLink.addEventListener('click', (e) => {
+        // compatibilidade com mensagem personalizada opcional
+        console.log('Redirecionando para WhatsApp Oásis');
+      });
+    }
+
+    // preload de imagens para melhor performance (opcional mas clean)
+    if ('IntersectionObserver' in window) {
+      const lazyImages = document.querySelectorAll('.galeria img');
+      const imageObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            if (img.getAttribute('data-src')) {
+              img.src = img.getAttribute('data-src');
+              img.removeAttribute('data-src');
+            }
+            obs.unobserve(img);
+          }
+        });
+      });
+      lazyImages.forEach(img => {
+        if (!img.complete) {
+          imageObserver.observe(img);
+        }
+      });
+    }
+
+    // melhoria de acessibilidade: adicionar atributos ARIA se desejar.
+    const selects = document.querySelectorAll('select');
+    selects.forEach(sel => sel.setAttribute('aria-label', 'Selecione o serviço'));
+  })();
+</script>
+
+</body>
+</html>
+``` 
